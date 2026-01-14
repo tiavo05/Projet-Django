@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-3xl text-pink-600 font-bold mb-6">Ton Panier</h2>
+
+{% if cart %}
+  <table class="w-full">
+    <thead><tr><th>Produit</th><th>Quantité</th><th>Prix unitaire</th></tr></thead>
+    <tbody>
+    {% for pid, item in cart.items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.price }} Ar</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Ton panier est vide.</p>
+{% endif %}
+{% endblock %}

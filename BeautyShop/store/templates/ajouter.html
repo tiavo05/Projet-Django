@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-3xl text-pink-600 font-bold mb-6">
+  {% if produit %}Modifier le produit{% else %}Ajouter un produit{% endif %}
+</h2>
+
+<form method="POST" enctype="multipart/form-data" class="bg-white p-6 rounded shadow-lg max-w-lg mx-auto">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="bg-pink-600 text-white px-4 py-2 rounded">Enregistrer</button>
+</form>
+{% endblock %}

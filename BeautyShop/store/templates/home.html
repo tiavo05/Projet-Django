@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-3xl text-pink-600 font-bold mb-6 text-center">Nos Produits</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
+  {% for p in produits %}
+  <div class="bg-white rounded-lg p-4 text-center hover:shadow-lg">
+    {% if p.image %}
+      <img src="{{ p.image.url }}" class="mx-auto rounded mb-3" width="150">
+    {% endif %}
+    <h3 class="font-semibold text-lg">{{ p.name }}</h3>
+    <p class="text-gray-600 text-sm">{{ p.description|truncatechars:80 }}</p>
+    <p class="text-pink-600 font-bold mt-2">{{ p.price }} Ar</p>
+    <div class="mt-3">
+      <a href="{% url 'add_to_cart' p.id %}" class="bg-pink-600 text-white px-3 py-1 rounded">Ajouter au panier</a>
+    </div>
+  </div>
+  {% empty %}
+    <p>Aucun produit disponible.</p>
+  {% endfor %}
+</div>
+{% endblock %}
