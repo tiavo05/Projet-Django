@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Product
 from .forms import ProductForm
+from django.http import HttpResponse
 
 class Cart:
     def __init__(self, request):
@@ -23,9 +24,11 @@ class Cart:
             del self.cart[pid]
             self.session.modified = True
 
+
 def home(request):
-    produits = Product.objects.all()
-    return render(request, 'home.html', {'produits': produits})
+    return HttpResponse("Site Django déployé avec succès 🎉")
+
+# return render(request, 'home.html', {'produits': produits})
 
 def dashboard(request):
     produits = Product.objects.all()
